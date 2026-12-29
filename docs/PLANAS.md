@@ -223,7 +223,7 @@ Zen įmontuoto blokavimo neturi: pirmo paleidimo lange siūlo uBlock Origin iš 
 
 ## 8. Viešinimas
 
-Repo `juntulis/stillwater` viešas nuo 2026-12-29, pirma versija – v0.1.0 (GitHub „Releases“, pažymėta kaip bandomoji). Prieš tai padaryta: savas vardas ir ikona, `LICENSE`, `legal/licenses.md`, `legal/privacy.md`, pastaba „nesusijusi su Zen ir Mozilla“, iš failų pašalinti asmeniniai duomenys, Sync serveriams programa prisistato savo vardu, švari git istorija, kodo nuoroda skiltyje „Apie“ (to reikalauja MPL-2.0).
+Repo `juntulis/stillwater` viešas nuo 2026-12-29, pirma versija – v0.1.0 (GitHub „Releases“, pavadinime – „early alpha“). Prieš tai padaryta: savas vardas ir ikona, `LICENSE`, `legal/licenses.md`, `legal/privacy.md`, pastaba „nesusijusi su Zen ir Mozilla“, iš failų pašalinti asmeniniai duomenys, Sync serveriams programa prisistato savo vardu, švari git istorija, kodo nuoroda skiltyje „Apie“ (to reikalauja MPL-2.0).
 
 Galioja ir lieka padaryti:
 

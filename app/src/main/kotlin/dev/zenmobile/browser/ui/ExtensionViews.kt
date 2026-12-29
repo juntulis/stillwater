@@ -79,7 +79,7 @@ internal fun ExtensionsButton(
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
-        IconButton(Icons.Puzzle, tr("Extensions", "Plėtiniai"), iconSize = 20.dp, tint = LocalChrome.current.faint) { open = true }
+        IconButton(Icons.Puzzle, tr("Extensions", "Plėtiniai"), size = PILL_BUTTON, iconSize = 20.dp, tint = LocalChrome.current.faint) { open = true }
         DropdownMenu(open, { open = false }) {
             buttons.forEach { button ->
                 DropdownMenuItem(

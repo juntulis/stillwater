@@ -17,7 +17,8 @@ I use Zen on my computer and wanted the same workspaces and tabs on my phone. Ze
 - **It runs on Gecko**, the engine of Firefox and Zen, so uBlock Origin and other add-ons work.
 - **Your passwords, bookmarks and history** from the same Mozilla account are there too. The phone only reads them.
 - Page translation on the phone itself, picture-in-picture, downloads.
-- On a foldable or a tablet the sidebar stands next to the page. On a normal phone it slides over it: swipe right anywhere on the page to bring it out.
+- On a foldable or a tablet the sidebar stands next to the page. On a normal phone it slides over it: swipe right anywhere on the page to bring it out, and swipe it back to put it away.
+- A button in the address bar switches the page between its mobile and desktop versions.
 
 ## What it looks like
 

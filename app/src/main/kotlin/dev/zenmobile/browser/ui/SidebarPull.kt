@@ -1,13 +1,66 @@
 package dev.zenmobile.browser.ui
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.unit.Velocity
 import kotlin.math.abs
 
-/** Pulling the sidebar out from anywhere on a page: [onMoved] gets pixels, [onReleased] pixels a second. */
+/** Moving the sidebar with a finger that is on something else too: [onMoved] gets pixels, [onReleased] pixels a second. */
 internal class SidebarPull(
     val edge: SidebarEdge,
     val onMoved: (Float) -> Unit,
     val onReleased: (Float) -> Unit,
 )
+
+/**
+ * Pushes the sidebar back with a swipe on what scrolls sideways in it: its workspaces, and their icons.
+ * Those go first, so it takes a swipe that finds them at their end already.
+ */
+internal class SidebarPush(
+    private val sidebar: SidebarPull,
+) : NestedScrollConnection {
+    private var pushing = false
+
+    /** How far this swipe has scrolled them. */
+    private var scrolled = 0f
+
+    override fun onPreScroll(
+        available: Offset,
+        source: NestedScrollSource,
+    ): Offset = if (pushing && source == NestedScrollSource.UserInput) push(available.x) else Offset.Zero
+
+    override fun onPostScroll(
+        consumed: Offset,
+        available: Offset,
+        source: NestedScrollSource,
+    ): Offset {
+        if (source != NestedScrollSource.UserInput) return Offset.Zero
+        scrolled += abs(consumed.x)
+        pushing = pushing || scrolled < ROUNDING && sidebar.edge.way * available.x < 0f
+        return if (pushing) push(available.x) else Offset.Zero
+    }
+
+    /** The finger was lifted, however slowly it moved. */
+    override suspend fun onPreFling(available: Velocity): Velocity {
+        val pushed = pushing
+        pushing = false
+        scrolled = 0f
+        if (!pushed) return Velocity.Zero
+        sidebar.onReleased(available.x)
+        return Velocity(available.x, 0f)
+    }
+
+    private fun push(by: Float): Offset {
+        sidebar.onMoved(by)
+        return Offset(by, 0f)
+    }
+
+    private companion object {
+        /** Also at their end they say they have scrolled when it is by less than a pixel. */
+        const val ROUNDING = 3f
+    }
+}
 
 /**
  * Tells a quick swipe that pulls the sidebar out from all else a finger does on a page. It is one

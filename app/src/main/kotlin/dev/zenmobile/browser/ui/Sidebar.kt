@@ -97,6 +97,7 @@ import dev.zenmobile.browser.model.fitsEssentials
 import dev.zenmobile.browser.model.selectSpace
 import dev.zenmobile.browser.model.selectTab
 import dev.zenmobile.browser.model.shownContainer
+import dev.zenmobile.browser.pages.Links
 import dev.zenmobile.browser.pages.Page
 import dev.zenmobile.browser.pages.Translation
 import dev.zenmobile.browser.theme.ChromePaint
@@ -128,7 +129,7 @@ internal fun Sidebar(
         Column(Modifier.fillMaxSize()) {
             if (address) {
                 NavigationRow(browser, ui, edge, onToggle, onPicked)
-                AddressPill(browser, ui, Modifier.padding(horizontal = 8.dp), onTranslation = onPicked) { ui.address = AddressMode.Current }
+                AddressPill(browser, ui, Modifier.padding(horizontal = 8.dp), onShown = onPicked) { ui.address = AddressMode.Current }
             } else if (!docked) {
                 // Over the page it covers the toolbar with this button.
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), if (edge == SidebarEdge.LEFT) Arrangement.Start else Arrangement.End) {
@@ -213,6 +214,9 @@ private fun NavigationRow(
     }
 }
 
+/** The size of the buttons in the address bar, which are next to each other in little room. */
+internal val PILL_BUTTON = 40.dp
+
 /** Opens the menu of the tab on screen. */
 @Composable
 internal fun TabMenuButton(
@@ -237,47 +241,50 @@ fun ReloadButton(page: Page?) {
 /**
  * Shows where we are, and in what container when that needs telling; a tap opens the address dialog. The
  * line along its bottom is loading progress. A page in a foreign language has a button for translating
- * it; [onTranslation] is called when its card opens.
+ * it, and any site one for its desktop version; [onShown] is called when they have something to show
+ * where the page is.
  */
 @Composable
 fun AddressPill(
     browser: Browser,
     ui: ScreenUi,
     modifier: Modifier = Modifier,
-    onTranslation: () -> Unit = {},
+    onShown: () -> Unit = {},
     onClick: () -> Unit,
-) {
+) = BoxWithConstraints(modifier.fillMaxWidth().height(44.dp)) {
     val colors = LocalChrome.current
-    val page = browser.page
     val tab = browser.state.selectedTab
+    val page = browser.page?.takeIf { it.tabId == tab?.id }
     val container = tab?.let { browser.state.shownContainer(it, !browser.settings.hideSpaceContainer) }
-    val translation = page?.translation?.takeIf { page.tabId == tab?.id && browser.settings.engine.translate && it.now.stage != Translation.Stage.NONE }
-    val floating = page?.takeIf { it.tabId == tab?.id && (it.playing && browser.settings.floatButton && browser.pages.video.possible || browser.pages.video.isFrom(it.tabId)) }
-    val loaded by animateFloatAsState((page?.progress ?: 100) / 100f, label = "loading")
-    val address = (page?.takeIf { it.tabId == tab?.id }?.address ?: tab?.url).orEmpty()
+    val translation = page?.translation?.takeIf { browser.settings.engine.translate && it.now.stage != Translation.Stage.NONE }
+    val floating = page?.takeIf { it.playing && browser.settings.floatButton && browser.pages.video.possible || browser.pages.video.isFrom(it.tabId) }
+    val loaded by animateFloatAsState((browser.page?.progress ?: 100) / 100f, label = "loading")
+    val address = (page?.address ?: tab?.url).orEmpty()
     val extensions = browser.pages.extensions
     val extension = extensions.owner(address)
     val host = extension?.name ?: AddressInput.site(address)
     val buttons = extensions.buttons(tab?.id)
+    val others = listOf(floating != null, translation != null, buttons.isNotEmpty()).count { it }
+    // It is in the tab's menu as well, so it is the one to go when the address would hardly be readable.
+    val version = tab?.takeIf { page != null && Links.isWeb(page.address) && maxWidth - PILL_BUTTON * (others + 1) >= if (container == null) 116.dp else 140.dp }
     Row(
-        modifier
-            .fillMaxWidth()
-            .height(44.dp)
+        Modifier
+            .fillMaxSize()
             .clip(RowShape)
             .background(colors.element)
             .drawBehind {
                 if (loaded < 1f) drawRect(colors.mark, Offset(0f, size.height - 2.dp.toPx()), Size(size.width * loaded, 2.dp.toPx()))
             }.clickable(role = Role.Button, onClickLabel = tr("Edit address", "Keisti adresą"), onClick = onClick)
-            .padding(start = 12.dp, end = if (translation == null && floating == null && buttons.isEmpty()) 12.dp else 0.dp),
+            .padding(start = 12.dp, end = if (others == 0 && version == null) 12.dp else 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val icon =
             when {
                 host.isEmpty() -> Icons.Search
                 extension != null -> Icons.Puzzle
-                page?.secure == true -> Icons.Lock
+                browser.page?.secure == true -> Icons.Lock
                 // Not known yet, or not from the web at all.
-                page == null || page.progress < 100 || !address.startsWith("http") -> Icons.Globe
+                browser.page.let { it == null || it.progress < 100 } || !address.startsWith("http") -> Icons.Globe
                 else -> Icons.Unsafe
             }
         Icon(icon, if (icon === Icons.Unsafe) tr("Insecure connection", "Nesaugus ryšys") else null, Modifier.size(16.dp), tint = colors.faint)
@@ -296,12 +303,18 @@ fun AddressPill(
         }
         if (floating != null) {
             val out = browser.pages.video.isFrom(floating.tabId)
-            IconButton(Icons.Picture, if (out) tr("Return the video to the page", "Grąžinti vaizdą į puslapį") else tr("Picture-in-picture", "Vaizdas vaizde"), iconSize = 20.dp, tint = if (out) colors.mark else colors.faint) { browser.pages.video.toggle(floating) }
+            IconButton(Icons.Picture, if (out) tr("Return the video to the page", "Grąžinti vaizdą į puslapį") else tr("Picture-in-picture", "Vaizdas vaizde"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (out) colors.mark else colors.faint) { browser.pages.video.toggle(floating) }
         }
         if (translation != null) {
             TranslationButton(translation) {
                 translation.open()
-                onTranslation()
+                onShown()
+            }
+        }
+        if (version != null) {
+            IconButton(Icons.Computer, if (version.desktop) tr("Mobile version", "Mobili versija") else tr("Desktop version", "Kompiuterio versija"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (version.desktop) colors.mark else colors.faint) {
+                browser.showDesktop(version, !version.desktop)
+                onShown()
             }
         }
         // Without a page they would do something to one that is out of sight.
@@ -317,12 +330,12 @@ private fun TranslationButton(
     val colors = LocalChrome.current
     val now = translation.now
     if (now.stage == Translation.Stage.LOADING) {
-        Box(Modifier.size(44.dp).clip(RowShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = tr("Translating", "Verčiama") }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(PILL_BUTTON).clip(RowShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = tr("Translating", "Verčiama") }, contentAlignment = Alignment.Center) {
             CircularProgressIndicator(Modifier.size(18.dp), colors.mark, strokeWidth = 2.dp)
         }
     } else {
         val done = now.stage == Translation.Stage.DONE
-        IconButton(Icons.Language, if (done) translatedText(now) else tr("Translate page", "Versti puslapį"), iconSize = 20.dp, tint = if (done) colors.mark else colors.faint, onClick = onClick)
+        IconButton(Icons.Language, if (done) translatedText(now) else tr("Translate page", "Versti puslapį"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (done) colors.mark else colors.faint, onClick = onClick)
     }
 }
 

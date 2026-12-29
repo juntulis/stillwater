@@ -17,7 +17,8 @@ Kompiuteryje naudoju Zen ir norėjau tų pačių erdvių bei skirtukų telefone.
 - **Variklis – Gecko**, tas pats kaip Firefox ir Zen, todėl veikia uBlock Origin ir kiti plėtiniai.
 - **Slaptažodžiai, žymės ir istorija** iš tos pačios Mozilla paskyros. Telefonas juos tik skaito.
 - Puslapių vertimas pačiame telefone, vaizdas vaizde, atsisiuntimai.
-- Išlankstytame telefone ar planšetėje šoninė juosta stovi šalia puslapio, paprastame telefone išslenka virš jo: perbrauk į dešinę bet kurioje puslapio vietoje.
+- Išlankstytame telefone ar planšetėje šoninė juosta stovi šalia puslapio, paprastame telefone išslenka virš jo: perbrauk į dešinę bet kurioje puslapio vietoje, o norėdamas paslėpti – brauk ją atgal.
+- Mygtukas adreso juostoje perjungia puslapį tarp mobiliosios ir kompiuterio versijos.
 
 ## Kaip ji atrodo
 

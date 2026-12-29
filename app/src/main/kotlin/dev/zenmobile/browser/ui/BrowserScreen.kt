@@ -75,6 +75,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onPlaced
@@ -182,6 +183,10 @@ fun BrowserScreen(browser: Browser) {
             val slider = Modifier.draggable(rememberDraggableState(::pull), Orientation.Horizontal, onDragStopped = { release(it) })
             // The swipe over a page that begins it already tells what it is for.
             val overPage = if (docked || fullscreen || !browser.settings.sidebarOverPage) null else SidebarPull(edge, ::pull) { release(it, enough = 0.15f) }
+            // The same way back, from anywhere on the sidebar that has no use for the swipe itself.
+            val pushed: (Float) -> Unit = { release(it, enough = 0.85f) }
+            val push = remember(edge, widthPx) { SidebarPush(SidebarPull(edge, ::pull, pushed)) }
+            val back = Modifier.nestedScroll(push).draggable(rememberDraggableState(::pull), Orientation.Horizontal, onDragStopped = { pushed(it) })
 
             // Unfolded with the sidebar out: folded again, it shouldn't be in the way.
             LaunchedEffect(docked) { if (docked) drawer.snapTo(0f) }
@@ -277,6 +282,7 @@ fun BrowserScreen(browser: Browser) {
                             .drawBehind { drawSpaces(drawerPaints, pager) }
                             // Out of sight it is out of reach of screen readers too.
                             .then(if (drawerSeen) Modifier else Modifier.clearAndSetSemantics {})
+                            .then(back)
                     }
                 // It reaches the very edge of the screen, but nothing in it is under a cutout or a bar.
                 val upper = if (docked && layout.toolbarAcross) top + TOOLBAR else top

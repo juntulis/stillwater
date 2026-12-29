@@ -1,0 +1,24 @@
+{
+  "manifest_version": 2,
+  "name": "Sideways swipes",
+  "version": "1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "swipes@zenmobile.dev"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "permissions": [
+    "geckoViewAddons",
+    "nativeMessaging",
+    "nativeMessagingFromContent"
+  ]
+}

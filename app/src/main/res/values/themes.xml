@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/chrome</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+
+    <color name="chrome">#FF1C1B1A</color>
+    <color name="accent">#FFF76F53</color>
+</resources>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "Links of pinned tabs",
+  "version": "1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "links@zenmobile.dev"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "geckoViewAddons",
+    "nativeMessaging",
+    "nativeMessagingFromContent"
+  ]
+}

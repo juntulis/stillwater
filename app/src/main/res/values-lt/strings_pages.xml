@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pages_crashed">Puslapis sustojo. Įkelk jį iš naujo.</string>
+    <string name="pages_no_app">Nėra programos, kuri atidarytų šią nuorodą</string>
+    <string name="pages_no_video">Šiame puslapyje vaizdo įrašas negroja</string>
+    <string name="pages_no_small_window">Android neleidžia rodyti mažo lango. Leisti gali telefono nustatymuose: Programos → Stillwater → Vaizdas vaizde.</string>
+    <string name="pages_cannot_open">Šio adreso atidaryti negalima</string>
+
+    <string name="pages_error_retry">Bandyti dar kartą</string>
+    <string name="pages_error_offline">Nėra interneto</string>
+    <string name="pages_error_offline_text">Patikrink „Wi-Fi“ arba mobilųjį ryšį.</string>
+    <string name="pages_error_not_found">Svetainė nerasta</string>
+    <string name="pages_error_not_found_text">Patikrink, ar adresas parašytas teisingai ir ar veikia internetas.</string>
+    <string name="pages_error_timeout">Svetainė neatsako</string>
+    <string name="pages_error_timeout_text">Serveris per ilgai neatsakė. Gali būti, kad jis perkrautas arba ryšys silpnas.</string>
+    <string name="pages_error_refused">Nepavyko prisijungti</string>
+    <string name="pages_error_refused_text">Serveris nepriėmė ryšio arba jį nutraukė.</string>
+    <string name="pages_error_insecure">Ryšys nesaugus</string>
+    <string name="pages_error_insecure_text">Nepavyko patikrinti, ar tai tikrai ši svetainė: jos sertifikatas netinkamas. Kas nors gali bandyti perimti tavo duomenis, todėl puslapis neatidarytas.</string>
+    <string name="pages_error_dangerous">Pavojinga svetainė</string>
+    <string name="pages_error_dangerous_text">Apie šią svetainę pranešta kaip apie kenkėjišką arba apgaulingą, todėl ji neatidaryta.</string>
+    <string name="pages_error_https_only">Saugus ryšys negalimas</string>
+    <string name="pages_error_https_only_text">Ši svetainė neatsidaro šifruotu ryšiu (HTTPS). Atidarius nešifruotą, kiti gali matyti ir pakeisti tai, ką joje skaitai ar rašai.</string>
+    <string name="pages_error_https_only_open">Vis tiek atidaryti</string>
+    <string name="pages_error_local_network">Nėra leidimo jungtis prie vietinio tinklo</string>
+    <string name="pages_error_local_network_text">Šis adresas yra tavo tinkle, o tam reikia Android leidimo. Jei telefonas apie jį nebeklausia, leisk pats: telefono nustatymai → Programos → Stillwater → Leidimai → Įrenginiai netoliese.</string>
+    <string name="pages_error_other">Puslapio atidaryti nepavyko</string>
+    <string name="pages_error_other_text">Klaidos kodas: %1$d.</string>
+
+    <string name="pages_this_page">Šis puslapis</string>
+    <string name="pages_ok">Gerai</string>
+    <string name="pages_cancel">Atšaukti</string>
+    <string name="pages_done">Atlikta</string>
+    <string name="pages_clear">Išvalyti</string>
+    <string name="pages_next">Toliau</string>
+
+    <string name="pages_sign_in">Prisijungimas</string>
+    <string name="pages_sign_in_button">Prisijungti</string>
+    <string name="pages_sign_in_wrong">Neteisingas vardas arba slaptažodis.</string>
+    <string name="pages_sign_in_plain">Ryšys nešifruotas: slaptažodį gali pamatyti kiti.</string>
+    <string name="pages_user">Vartotojo vardas</string>
+    <string name="pages_password">Slaptažodis</string>
+
+    <string name="pages_leave">Išeiti iš puslapio?</string>
+    <string name="pages_leave_text">Tai, ką įvedei, gali būti neišsaugota.</string>
+    <string name="pages_leave_yes">Išeiti</string>
+    <string name="pages_leave_no">Likti</string>
+    <string name="pages_repost">Siųsti duomenis dar kartą?</string>
+    <string name="pages_repost_text">Įkeliant šį puslapį iš naujo, forma bus išsiųsta antrą kartą: gali pasikartoti, pavyzdžiui, užsakymas.</string>
+    <string name="pages_repost_yes">Siųsti</string>
+
+    <string name="pages_downloads">Atsisiuntimai</string>
+    <string name="pages_downloads_going">Siunčiami failai: %1$d</string>
+    <string name="pages_download_cancel_all">Atšaukti visus</string>
+    <string name="pages_download_started">Siunčiama: %1$s</string>
+    <string name="pages_download_done">Atsisiųsta: %1$s</string>
+    <string name="pages_download_failed">Nepavyko atsisiųsti: %1$s</string>
+    <string name="pages_download_here">Atsisiųsta</string>
+    <string name="pages_download_not_here">Nepavyko atsisiųsti</string>
+    <string name="pages_download_not_deleted">Nepavyko ištrinti: %1$s</string>
+    <string name="pages_download_folder_gone">Aplanko „%1$s“ nebėra: failai dedami į įprastą vietą</string>
+    <string name="pages_files">Leisti %1$s atsisiųsti kelis failus?</string>
+    <string name="pages_files_nameless">Leisti šiam puslapiui atsisiųsti kelis failus?</string>
+    <string name="pages_files_text">Vieną failą puslapis jau atsiuntė. Daugiau jų nori siųsti pats, be tavo veiksmo.</string>
+
+    <string name="pages_app">Atidaryti kitoje programoje?</string>
+    <string name="pages_app_text">%1$s nori atidaryti nuorodą:</string>
+    <string name="pages_app_yes">Atidaryti</string>
+
+    <string name="pages_wants_site">Svetainė</string>
+    <string name="pages_wants_inside">„%1$s“, įterpta šiame puslapyje,</string>
+    <string name="pages_wants_nameless">Šio puslapio dalis, neturinti savo adreso,</string>
+    <string name="pages_wants_location">%1$s nori žinoti, kur esi.</string>
+    <string name="pages_wants_cookies">%1$s nori naudoti savo slapukus ir čia: taip ji gali tave atpažinti.</string>
+    <string name="pages_wants_phone">%1$s nori jungtis prie šiame telefone veikiančių programų.</string>
+    <string name="pages_wants_network">%1$s nori jungtis prie įrenginių tavo tinkle, pavyzdžiui, maršruto parinktuvo ar spausdintuvo.</string>
+    <string name="pages_wants_camera">%1$s nori naudoti kamerą.</string>
+    <string name="pages_wants_microphone">%1$s nori naudoti mikrofoną.</string>
+    <string name="pages_wants_camera_and_microphone">%1$s nori naudoti kamerą ir mikrofoną.</string>
+    <string name="pages_wants_remembered">Atsakymas bus įsimintas. Pakeisti jį galėsi čia: Nustatymai → Leidimai → Svetainių leidimai.</string>
+    <string name="pages_allow">Leisti</string>
+    <string name="pages_refuse">Neleisti</string>
+    <string name="pages_camera">Kamera</string>
+    <string name="pages_camera_front">Priekinė kamera</string>
+    <string name="pages_camera_back">Galinė kamera</string>
+    <string name="pages_phone_refused">Android neleido to naudoti. Leisti gali telefono nustatymuose: Programos → Stillwater → Leidimai.</string>
+
+    <string name="pages_open_tab">Atidaryti naujame skirtuke</string>
+    <string name="pages_open_over">Peržiūrėti (Glance)</string>
+    <string name="pages_open_beside">Atidaryti Split View</string>
+    <string name="pages_copy_link">Kopijuoti nuorodą</string>
+    <string name="pages_share">Bendrinti</string>
+    <string name="pages_open_image">Atidaryti paveikslėlį naujame skirtuke</string>
+    <string name="pages_save_link">Atsisiųsti nuorodą</string>
+    <string name="pages_save_image">Išsaugoti paveikslėlį</string>
+
+    <string name="pages_color">Spalva</string>
+    <string name="pages_color_hue">Atspalvis</string>
+    <string name="pages_color_saturation">Sodrumas</string>
+    <string name="pages_color_brightness">Šviesumas</string>
+    <string name="pages_time">Laikas</string>
+
+    <string name="pages_extension_nameless">Plėtinys</string>
+    <string name="pages_extension_installed">„%1$s“ įdiegtas</string>
+    <string name="pages_extension_failed">Plėtinio įdiegti nepavyko</string>
+    <string name="pages_extension_no_network">„%1$s“ neįdiegtas: nepavyko prisijungti prie parduotuvės</string>
+    <string name="pages_extension_broken">„%1$s“ neįdiegtas: failas sugadintas</string>
+    <string name="pages_extension_not_written">„%1$s“ neįdiegtas: nepavyko įrašyti failo</string>
+    <string name="pages_extension_unsigned">„%1$s“ neįdiegtas: Mozilla jo nepatikrino</string>
+    <string name="pages_extension_unfit">„%1$s“ šioje naršyklėje neveikia</string>
+    <string name="pages_extension_blocked">„%1$s“ neįdiegtas: Mozilla jį užblokavo</string>
+    <string name="pages_extension_postponed">„%1$s“ bus atnaujintas iš naujo paleidus programą</string>
+    <string name="pages_extension_unchanged">Plėtinio pakeisti nepavyko</string>
+    <string name="pages_extensions_stopped">Plėtiniai sustojo. Paleisti juos gali čia: Nustatymai → Plėtiniai.</string>
+</resources>

@@ -1,0 +1,14 @@
+.vscode/sftp.json
+.env
+.env.*
+*.log
+*.bak
+node_modules/
+.venv/
+__pycache__/
+build/
+dist/
+.gradle/
+.kotlin/
+local.properties
+.zen-test/

@@ -13,13 +13,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -95,6 +93,7 @@ fun Glance(
     cover: Color,
     alone: Boolean,
     modifier: Modifier,
+    onSite: (tabId: String) -> Unit,
 ) {
     val peek = browser.peek
     val veil = remember { Animatable(0f) }
@@ -112,7 +111,7 @@ fun Glance(
     ) {
         Box(modifier.onPlaced { area = it.boundsInParent() }.fillMaxSize())
     }
-    if (peek != null) key(peek.tab.id) { Card(browser, peek, cover, alone, modifier, leaving) { leaving = true } }
+    if (peek != null) key(peek.tab.id) { Card(browser, peek, cover, alone, modifier, leaving, { onSite(peek.tab.id) }) { leaving = true } }
 }
 
 private fun DrawScope.drawVeil(
@@ -137,6 +136,7 @@ private fun Card(
     alone: Boolean,
     modifier: Modifier,
     leaving: Boolean,
+    onSite: () -> Unit,
     onLeave: () -> Unit,
 ) {
     // Not there yet while what sites had kept is being deleted.
@@ -184,7 +184,7 @@ private fun Card(
                 .focusRequester(focus)
                 .focusable(),
         ) {
-            if (!fullscreen) Header(browser, peek, page, enabled = !leaving, onLeave)
+            if (!fullscreen) Header(browser, peek, page, enabled = !leaving, onSite, onLeave)
             if (page != null) PageView(page, Modifier.fillMaxWidth().weight(1f), cover, overlaid = true)
         }
     }
@@ -197,6 +197,7 @@ private fun Header(
     peek: Peek,
     page: Page?,
     enabled: Boolean,
+    onSite: () -> Unit,
     onLeave: () -> Unit,
 ) {
     val colors = LocalChrome.current
@@ -213,18 +214,8 @@ private fun Header(
         Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(Icons.Close, tr("Close", "Uždaryti"), enabled, 48.dp, tint = colors.onPopup, onClick = onLeave)
             ReloadButton(page)
-            Row(Modifier.weight(1f).padding(horizontal = 6.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-                val icon =
-                    when {
-                        page?.secure == true -> Icons.Lock
-                        // Not known yet, or not from the web at all.
-                        progress < 100 || !address.startsWith("http") -> Icons.Globe
-                        else -> Icons.Unsafe
-                    }
-                Icon(icon, if (icon === Icons.Unsafe) tr("Insecure connection", "Nesaugus ryšys") else null, Modifier.size(16.dp), tint = colors.onPopup.copy(alpha = 0.6f))
-                Spacer(Modifier.width(6.dp))
-                Text(AddressInput.site(address), color = colors.onPopup, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            SiteButton(page, colors.onPopup.copy(alpha = 0.6f), enabled, onSite)
+            Text(AddressInput.site(address), Modifier.weight(1f).padding(end = 6.dp), color = colors.onPopup, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (peek.little) {
                 OpenButton(browser, id, enabled, wide)
                 if (browser.state.spaces.size > 1) SpacesButton(browser, id, enabled)

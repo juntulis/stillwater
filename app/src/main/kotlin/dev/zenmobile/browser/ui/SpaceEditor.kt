@@ -67,6 +67,7 @@ import dev.zenmobile.browser.model.deleteSpace
 import dev.zenmobile.browser.model.editFolder
 import dev.zenmobile.browser.model.editSpace
 import dev.zenmobile.browser.model.editTab
+import dev.zenmobile.browser.pages.Links
 import dev.zenmobile.browser.theme.chromePaint
 import dev.zenmobile.browser.theme.drawChrome
 import dev.zenmobile.browser.tr
@@ -94,6 +95,9 @@ internal sealed interface Sheet {
 
     data object Downloads : Sheet
 
+    /** About the site that is in this tab, or on the card over it. */
+    data class Site(val tabId: String) : Sheet
+
     /** Not a dialog but a window over everything: `SettingsScreen`. */
     data class Settings(val start: SettingsPane? = null) : Sheet
 }
@@ -113,6 +117,10 @@ fun Sheets(
     when (val sheet = ui.sheet) {
         null, is Sheet.Settings -> Unit
         Sheet.Downloads -> DownloadsSheet(browser, ::close)
+        is Sheet.Site -> {
+            val page = listOfNotNull(browser.peekPage, browser.page).firstOrNull { it.tabId == sheet.tabId && Links.isWeb(it.address) } ?: return close()
+            SiteSheet(browser, page, ::close)
+        }
         is Sheet.EditSpace -> {
             val space = sheet.id?.let(state::space)
             // Deleted on the computer meanwhile.

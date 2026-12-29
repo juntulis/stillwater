@@ -77,7 +77,7 @@
     <string name="pages_wants_camera">%1$s nori naudoti kamerą.</string>
     <string name="pages_wants_microphone">%1$s nori naudoti mikrofoną.</string>
     <string name="pages_wants_camera_and_microphone">%1$s nori naudoti kamerą ir mikrofoną.</string>
-    <string name="pages_wants_remembered">Atsakymas bus įsimintas. Pakeisti jį galėsi čia: Nustatymai → Leidimai → Svetainių leidimai.</string>
+    <string name="pages_wants_remembered">Atsakymas bus įsimintas. Jei norėsi jį atšaukti, paspausk spyną prie adreso.</string>
     <string name="pages_allow">Leisti</string>
     <string name="pages_refuse">Neleisti</string>
     <string name="pages_camera">Kamera</string>

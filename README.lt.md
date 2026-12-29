@@ -19,6 +19,7 @@ Kompiuteryje naudoju Zen ir norėjau tų pačių erdvių bei skirtukų telefone.
 - Puslapių vertimas pačiame telefone, vaizdas vaizde, atsisiuntimai.
 - Išlankstytame telefone ar planšetėje šoninė juosta stovi šalia puslapio, paprastame telefone išslenka virš jo: perbrauk į dešinę bet kurioje puslapio vietoje, o norėdamas paslėpti – brauk ją atgal.
 - Mygtukas adreso juostoje perjungia puslapį tarp mobiliosios ir kompiuterio versijos.
+- Paspaudus spyną prie adreso matyti, ar ryšys saugus, koks svetainės sertifikatas ir kas svetainei leista.
 
 ## Kaip ji atrodo
 

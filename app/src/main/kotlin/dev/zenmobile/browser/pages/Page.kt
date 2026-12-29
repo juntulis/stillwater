@@ -49,8 +49,8 @@ class Page internal constructor(
     var canGoForward by mutableStateOf(false)
         private set
 
-    /** The connection is encrypted and valid. */
-    var secure by mutableStateOf(false)
+    /** Null while it isn't known, and for what isn't from the web. */
+    internal var connection by mutableStateOf<Connection?>(null)
         private set
 
     /** The page asked for the whole screen (a video). */
@@ -90,7 +90,8 @@ class Page internal constructor(
     private var arrived by mutableStateOf(url == BLANK)
 
     /** The error page is on screen. */
-    private var failed by mutableStateOf(false)
+    internal var failed by mutableStateOf(false)
+        private set
 
     /** Android doesn't let the app into the local network yet, where the page is. */
     private var needsNetwork = false
@@ -398,8 +399,12 @@ class Page internal constructor(
         address: String,
         byUser: Boolean = false,
     ) {
-        // The page before this one could ask until now.
-        if (Links.origin(address) != Links.origin(this.address)) permissions.left()
+        if (Links.origin(address) != Links.origin(this.address)) {
+            // The page before this one could ask until now.
+            permissions.left()
+            // How this one came is told next.
+            connection = null
+        }
         val wanted = byUser || going
         going = false
         arrived = true
@@ -407,7 +412,6 @@ class Page internal constructor(
         giver = this
         val newTitle = title.takeUnless { titleIsOld || failed }
         titleIsOld = false
-        if (!address.startsWith("https:")) secure = false
         if (address == url && newTitle == title) return
         url = address
         title = newTitle
@@ -426,7 +430,7 @@ class Page internal constructor(
         progress = 100
         canGoBack = false
         canGoForward = false
-        secure = false
+        connection = null
         fullscreen = false
         mediaIs(playing = false, null)
         pages.video.ended(this)
@@ -507,8 +511,8 @@ class Page internal constructor(
             if (Links.target(address) != Links.Target.PAGE) return null
             failed = true
             needsNetwork = error.code == WebRequestError.ERROR_LOCAL_NETWORK_ACCESS_DENIED
-            secure = false
             if (!Links.sameAddress(address, url)) arriveAt(address)
+            connection = Connection.of(error)
             return GeckoResult.fromValue(ErrorPage.uri(pages.context, address, error))
         }
     }
@@ -595,7 +599,8 @@ class Page internal constructor(
             session: GeckoSession,
             securityInfo: ProgressDelegate.SecurityInformation,
         ) {
-            secure = securityInfo.isSecure && !securityInfo.isException && !failed
+            // The error page has nothing to tell, nor the blank one before the tab's own.
+            if (arrived && !failed) connection = Connection.of(address, securityInfo)
         }
 
         override fun onSessionStateChange(

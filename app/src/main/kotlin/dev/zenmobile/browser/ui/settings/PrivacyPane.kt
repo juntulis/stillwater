@@ -251,8 +251,8 @@ private fun Cards.exceptions(
     val sites = SitePermissions.unprotected
     if (sites.isNullOrEmpty()) {
         return card { nothing(if (sites == null) tr("Loading…", "Skaitoma…") else tr("No exceptions", "Išimčių nėra"), tr(
-            "If a site doesn't work as it should, open its tab menu and turn off tracking protection just for it.",
-            "Jei svetainė neveikia, kaip turėtų, atidaryk jos skirtuko meniu ir išjunk apsaugą nuo sekimo tik jai.",
+            "If a site doesn't work as it should, tap the lock next to its address and turn off tracking protection just for it.",
+            "Jei svetainė neveikia, kaip turėtų, paspausk spyną prie jos adreso ir išjunk apsaugą nuo sekimo tik jai.",
         )) }
     }
     card(tr("Sites without tracking protection", "Svetainės be apsaugos nuo sekimo")) {

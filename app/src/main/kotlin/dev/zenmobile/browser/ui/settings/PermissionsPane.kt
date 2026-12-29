@@ -4,11 +4,12 @@ import androidx.compose.ui.unit.dp
 import dev.zenmobile.browser.Browser
 import dev.zenmobile.browser.model.container
 import dev.zenmobile.browser.pages.SitePermissions
-import dev.zenmobile.browser.pages.Want
 import dev.zenmobile.browser.settings.EngineSettings.Autoplay
 import dev.zenmobile.browser.tr
 import dev.zenmobile.browser.ui.IconButton
 import dev.zenmobile.browser.ui.Icons
+import dev.zenmobile.browser.ui.permissionName
+import dev.zenmobile.browser.ui.permissionState
 
 internal fun Cards.permissions(
     browser: Browser,
@@ -60,14 +61,8 @@ private fun Cards.sitePermissions(
         val site = listOfNotNull(where.first, where.second?.let { browser.state.container(it).name }).joinToString(" · ")
         card(site) {
             given.forEach { one ->
-                val title =
-                    when (one.want) {
-                        Want.LOCATION -> tr("Location", "Vieta")
-                        Want.PHONE -> tr("Apps on this phone", "Šio telefono programos")
-                        Want.NETWORK -> tr("Local network", "Vietinis tinklas")
-                        Want.COOKIES, Want.CAMERA, Want.MICROPHONE, Want.CAMERA_AND_MICROPHONE -> return@forEach
-                    }
-                val note = if (one.allowed) tr("Allowed", "Leista") else tr("Blocked", "Uždrausta")
+                val title = permissionName(one.want) ?: return@forEach
+                val note = permissionState(one)
                 row(title, note) {
                     Line(title, note) { IconButton(Icons.Close, tr("Forget: $site, $title", "Pamiršti: $site, $title"), iconSize = 18.dp, tint = LocalSettingsColors.current.muted) { SitePermissions.forget(browser.pages.runtime, listOf(one)) } }
                 }

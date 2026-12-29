@@ -242,10 +242,10 @@ fun ReloadButton(page: Page?) {
 }
 
 /**
- * Shows where we are, and in what container when that needs telling; a tap opens the address dialog. The
- * line along its bottom is loading progress. A page in a foreign language has a button for translating
- * it, and any site one for its desktop version; [onShown] is called when they have something to show
- * where the page is.
+ * Shows where we are, and in what container when that needs telling; a tap opens the address dialog, one
+ * on the lock tells about the site. The line along its bottom is loading progress. A page in a foreign
+ * language has a button for translating it, and any site one for its desktop version; [onShown] is
+ * called when they have something to show where the page is.
  */
 @Composable
 fun AddressPill(
@@ -270,7 +270,7 @@ fun AddressPill(
     val buttons = extensions.buttons(tab?.id)
     val others = listOf(floating != null, translation != null, buttons.isNotEmpty()).count { it }
     // It is in the tab's menu as well, so it is the one to go when the address would hardly be readable.
-    val version = tab?.takeIf { page != null && Links.isWeb(page.address) && maxWidth - PILL_BUTTON * (others + 1) >= if (container == null) 116.dp else 140.dp }
+    val version = tab?.takeIf { page != null && Links.isWeb(page.address) && maxWidth - PILL_BUTTON * (others + 1) >= if (container == null) 120.dp else 144.dp }
     Row(
         Modifier
             .fillMaxSize()
@@ -279,20 +279,14 @@ fun AddressPill(
             .drawBehind {
                 if (loaded < 1f) drawRect(colors.mark, Offset(0f, size.height - 2.dp.toPx()), Size(size.width * loaded, 2.dp.toPx()))
             }.clickable(role = Role.Button, onClickLabel = tr("Edit address", "Keisti adresą"), onClick = onClick)
-            .padding(start = 12.dp, end = if (others == 0 && version == null) 12.dp else 2.dp),
+            .padding(end = if (others == 0 && version == null) 12.dp else 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val icon =
-            when {
-                host.isEmpty() -> Icons.Search
-                extension != null -> Icons.Puzzle
-                browser.page?.secure == true -> Icons.Lock
-                // Not known yet, or not from the web at all.
-                browser.page.let { it == null || it.progress < 100 } || !address.startsWith("http") -> Icons.Globe
-                else -> Icons.Unsafe
-            }
-        Icon(icon, if (icon === Icons.Unsafe) tr("Insecure connection", "Nesaugus ryšys") else null, Modifier.size(16.dp), tint = colors.faint)
-        Spacer(Modifier.width(8.dp))
+        if (host.isEmpty() || extension != null) {
+            Box(Modifier.size(PILL_BUTTON), Alignment.Center) { Icon(if (extension != null) Icons.Puzzle else Icons.Search, null, Modifier.size(16.dp), tint = colors.faint) }
+        } else {
+            SiteButton(page, colors.faint) { if (tab != null) ui.sheet = Sheet.Site(tab.id) }
+        }
         Text(
             host.ifEmpty { tr("Search or enter address", "Ieškok arba įvesk adresą") },
             Modifier.weight(1f),

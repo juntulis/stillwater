@@ -48,6 +48,15 @@ internal object SitePermissions {
         )
     }
 
+    /** What the site at the [address] was told. Each container has its own answers. */
+    fun at(
+        address: String,
+        container: String?,
+    ): List<Given> {
+        val origin = Links.origin(address) ?: return emptyList()
+        return all.orEmpty().filter { it.container == container && Links.origin(it.permission.uri) == origin }
+    }
+
     fun protect(
         runtime: GeckoRuntime,
         site: ContentPermission,

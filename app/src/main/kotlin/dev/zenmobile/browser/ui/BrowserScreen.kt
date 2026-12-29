@@ -322,7 +322,7 @@ fun BrowserScreen(browser: Browser) {
             BackHandler(toolbarOut) { toolbarOut = false }
             BackHandler(!docked && drawerSeen) { slide(false) }
             BackHandler(fullscreen) { page?.exitFullscreen() }
-            Glance(browser, paint, cover, small, pageArea)
+            Glance(browser, paint, cover, small, pageArea) { ui.sheet = Sheet.Site(it) }
 
             // In the middle of the page, not of the screen.
             val aside =

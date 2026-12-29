@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.ImageVector
 import dev.zenmobile.browser.model.BrowserState
 import dev.zenmobile.browser.model.MAX_PANES
 import dev.zenmobile.browser.model.Patterns
@@ -62,6 +63,7 @@ import dev.zenmobile.browser.sync.replacedBy
 import dev.zenmobile.browser.sync.take
 import dev.zenmobile.browser.sync.toSend
 import dev.zenmobile.browser.sync.wrote
+import dev.zenmobile.browser.ui.Icons
 import dev.zenmobile.browser.ui.SavedPages
 import dev.zenmobile.browser.ui.problemText
 import dev.zenmobile.browser.ui.summaryText
@@ -76,11 +78,15 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
-/** A short note over the page; with [undo] it offers to take the last removal back, with a [file] to open that. */
+/**
+ * A short note over the page; with [undo] it offers to take the last removal back, with a [file] to open that.
+ * One with an [icon] only confirms what the user has just done, so it doesn't stay for long.
+ */
 class Message(
     val text: String,
     val undo: Boolean = false,
     val file: Download? = null,
+    val icon: ImageVector? = null,
 )
 
 /** What becomes of a tab when an extension's page in it ends. */
@@ -374,6 +380,8 @@ class Browser private constructor(
     ) {
         update { editTab(tab.id) { it.copy(desktop = on) } }
         pages.showDesktop(tab.id, on)
+        // Many sites look much the same either way, and the others take a while to load.
+        tell(if (on) Message(tr("Switched to the desktop version", "Perjungta į kompiuterio versiją"), icon = Icons.Computer) else Message(tr("Switched to the mobile version", "Perjungta į mobilią versiją"), icon = Icons.Phone))
     }
 
     /**

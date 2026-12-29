@@ -39,12 +39,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -534,7 +536,7 @@ private fun Notice(
     val context = LocalContext.current
     LaunchedEffect(message) {
         if (message != null) {
-            delay(6_000)
+            delay(if (message.icon == null) 6_000 else 3_000)
             browser.dismissMessage(message)
         }
     }
@@ -548,6 +550,10 @@ private fun Notice(
             Modifier.background(colors.popup, TileShape).padding(start = 16.dp, end = if (shown.undo || shown.file != null) 4.dp else 16.dp).height(48.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            shown.icon?.let {
+                Icon(it, null, Modifier.size(20.dp), tint = colors.onPopup)
+                Spacer(Modifier.width(10.dp))
+            }
             Text(shown.text, Modifier.widthIn(max = 240.dp), color = colors.onPopup, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (shown.undo) TextButton(browser::undoRemoval) { Text(tr("Undo", "Atšaukti")) }
             shown.file?.let { file ->

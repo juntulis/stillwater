@@ -69,10 +69,12 @@ import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -179,9 +181,10 @@ fun IconButton(
     size: Dp = 44.dp,
     iconSize: Dp = 22.dp,
     tint: Color = LocalChrome.current.text,
+    on: Boolean = false,
     onClick: () -> Unit,
 ) = Box(
-    Modifier.size(size).clip(RowShape).clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+    Modifier.size(size).clip(RowShape).then(if (on) Modifier.background(LocalChrome.current.mark.copy(alpha = 0.2f)) else Modifier).clickable(enabled = enabled, role = Role.Button, onClick = onClick),
     contentAlignment = Alignment.Center,
 ) {
     Icon(icon, description, Modifier.size(iconSize), tint = if (enabled) tint else tint.copy(alpha = tint.alpha * 0.35f))
@@ -253,6 +256,7 @@ fun AddressPill(
     onClick: () -> Unit,
 ) = BoxWithConstraints(modifier.fillMaxWidth().height(44.dp)) {
     val colors = LocalChrome.current
+    val haptics = LocalHapticFeedback.current
     val tab = browser.state.selectedTab
     val page = browser.page?.takeIf { it.tabId == tab?.id }
     val container = tab?.let { browser.state.shownContainer(it, !browser.settings.hideSpaceContainer) }
@@ -303,7 +307,7 @@ fun AddressPill(
         }
         if (floating != null) {
             val out = browser.pages.video.isFrom(floating.tabId)
-            IconButton(Icons.Picture, if (out) tr("Return the video to the page", "Grąžinti vaizdą į puslapį") else tr("Picture-in-picture", "Vaizdas vaizde"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (out) colors.mark else colors.faint) { browser.pages.video.toggle(floating) }
+            IconButton(Icons.Picture, if (out) tr("Return the video to the page", "Grąžinti vaizdą į puslapį") else tr("Picture-in-picture", "Vaizdas vaizde"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (out) colors.mark else colors.faint, on = out) { browser.pages.video.toggle(floating) }
         }
         if (translation != null) {
             TranslationButton(translation) {
@@ -312,7 +316,8 @@ fun AddressPill(
             }
         }
         if (version != null) {
-            IconButton(Icons.Computer, if (version.desktop) tr("Mobile version", "Mobili versija") else tr("Desktop version", "Kompiuterio versija"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (version.desktop) colors.mark else colors.faint) {
+            IconButton(Icons.Computer, if (version.desktop) tr("Mobile version", "Mobili versija") else tr("Desktop version", "Kompiuterio versija"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (version.desktop) colors.mark else colors.faint, on = version.desktop) {
+                haptics.performHapticFeedback(if (version.desktop) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
                 browser.showDesktop(version, !version.desktop)
                 onShown()
             }
@@ -335,7 +340,7 @@ private fun TranslationButton(
         }
     } else {
         val done = now.stage == Translation.Stage.DONE
-        IconButton(Icons.Language, if (done) translatedText(now) else tr("Translate page", "Versti puslapį"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (done) colors.mark else colors.faint, onClick = onClick)
+        IconButton(Icons.Language, if (done) translatedText(now) else tr("Translate page", "Versti puslapį"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (done) colors.mark else colors.faint, on = done, onClick = onClick)
     }
 }
 

@@ -179,6 +179,7 @@ Reikia JDK 21 ir Android SDK su platforma `android-37.2`; SDK kelias – `local.
 | `./gradlew :sync:test` | Sync testai kompiuteryje, prieš netikrą serverį |
 | `./gradlew :app:testDebugUnitTest :app:lintDebug` | Programos testai ir lint |
 | `./gradlew :app:assembleDebug` | APK: `app/build/outputs/apk/debug/app-debug.apk` |
+| `./gradlew :app:assembleRelease` | Platinama versija, nepasirašyta: `app/build/outputs/apk/release/app-release-unsigned.apk`. Ją pasirašo pats savininkas |
 
 Programos vardas – „Stillwater“, platinimo ID – `app.stillwater.browser`. Kūrimo (debug) versijos ID lieka `dev.zenmobile.browser`, kad telefone išliktų jos duomenys. Kodo paketai kol kas irgi `dev.zenmobile`.
 

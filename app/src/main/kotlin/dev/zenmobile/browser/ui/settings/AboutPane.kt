@@ -30,6 +30,7 @@ internal fun Cards.about(
     fact(tr("Engine", "Variklis"), "Gecko ${BuildConfig.MOZILLA_VERSION}", "firefox geckoview")
 
     site(browser, nav, tr("Zen news", "Zen naujienos"), tr("What's new in the desktop versions", "Kas keitėsi kompiuterio versijose"), "https://zen-browser.app/release-notes/")
+    site(browser, nav, tr("Source code", "Programos kodas"), tr("How the app is made, and where to report a problem", "Kaip programa padaryta ir kur pranešti apie klaidą"), "https://github.com/juntulis/stillwater")
     action(tr("Privacy", "Privatumas"), tr("Read", "Skaityti"), tr("What is kept on the phone and what the app connects to", "Kas saugoma telefone ir su kuo jungiasi programa"), "privacy duomenys") {
         nav.open(tr("Privacy", "Privatumas")) { card { row(tr("Privacy", "Privatumas")) { LegalText(tr("privacy.md", "privacy.lt.md")) } } }
     }

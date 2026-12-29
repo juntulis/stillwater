@@ -223,12 +223,10 @@ Zen įmontuoto blokavimo neturi: pirmo paleidimo lange siūlo uBlock Origin iš 
 
 ## 8. Prieš viešinant
 
-Padaryta 2026-12-29: savas vardas ir ikona, `LICENSE`, `legal/licenses.md`, `legal/privacy.md`, pastaba „nesusijusi su Zen ir Mozilla“, iš failų pašalinti asmeniniai duomenys, Sync serveriams programa prisistato savo vardu.
+Padaryta 2026-12-29: savas vardas ir ikona, `LICENSE`, `legal/licenses.md`, `legal/privacy.md`, pastaba „nesusijusi su Zen ir Mozilla“, iš failų pašalinti asmeniniai duomenys, Sync serveriams programa prisistato savo vardu, švari git istorija ir privatus repo `juntulis/stillwater`, kodo nuoroda skiltyje „Apie“ (to reikalauja MPL-2.0).
 
 Liko:
 
-- **Švari git istorija.** Senas commit'as turi asmeninį el. paštą, todėl viešas repo pradedamas nuo naujos istorijos, ne iš šios šakos.
-- **Išeities kodo nuoroda** skiltyje „Apie“, kai bus repo: to reikalauja MPL-2.0 platinant APK.
 - **Pasirašymas** platinamai versijai: tam skirtas failas laikomas ne repo, su atsargine kopija. Jį pametus, programos atnaujinti nebeįmanoma.
 - **Mozillos kliento ID** (7 skyrius): sprendimas 2026-12-29 – viešoje versijoje sync lieka su `reference-browser` ID, nes dėl sync programa ir kuriama. Įspėjimas yra README ir prie prisijungimo mygtuko. Kai repo bus viešas, paprašyti Mozillos savo ID.
 - **Mozillos sąlygos** svetimiems Sync klientams: privatumo aprašas turi būti viešai pasiekiamas.

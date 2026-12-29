@@ -316,7 +316,8 @@ fun AddressPill(
             }
         }
         if (version != null) {
-            IconButton(Icons.Computer, if (version.desktop) tr("Mobile version", "Mobili versija") else tr("Desktop version", "Kompiuterio versija"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (version.desktop) colors.mark else colors.faint, on = version.desktop) {
+            // The picture is of the version that is here, the description of what a tap does.
+            IconButton(if (version.desktop) Icons.Computer else Icons.Phone, if (version.desktop) tr("Mobile version", "Mobili versija") else tr("Desktop version", "Kompiuterio versija"), size = PILL_BUTTON, iconSize = 20.dp, tint = if (version.desktop) colors.mark else colors.faint, on = version.desktop) {
                 haptics.performHapticFeedback(if (version.desktop) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
                 browser.showDesktop(version, !version.desktop)
                 onShown()

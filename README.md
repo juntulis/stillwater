@@ -1,12 +1,12 @@
 # Stillwater
 
-An Android browser for people who use Zen on their computer.
+An unofficial Android port of [Zen Browser](https://zen-browser.app), based on its open source code.
 
 [Lietuviškai](README.lt.md)
 
 <p align="center"><img src="docs/screenshots/unfolded-tabs.png" width="600" alt="Stillwater on an unfolded phone: tabs on the left, a page on the right"></p>
 
-I use [Zen](https://zen-browser.app) on my computer and wanted the same workspaces and tabs on my phone. Zen has no Android version, so I started making one for myself. It got far enough that others might want to try it.
+I use Zen on my computer and wanted the same workspaces and tabs on my phone. Zen has no Android version, but its code is open, so I started bringing it to the phone myself. It got far enough that others might want to try it.
 
 > Stillwater is not affiliated with or endorsed by Zen Browser, and is not officially associated with Mozilla or its products.
 
@@ -26,6 +26,17 @@ I use [Zen](https://zen-browser.app) on my computer and wanted the same workspac
 </p>
 
 <p align="center"><img src="docs/screenshots/unfolded-split.png" width="600" alt="Two pages side by side in Split View"></p>
+
+## What it's built from
+
+Zen for the computer is open source: [zen-browser/desktop](https://github.com/zen-browser/desktop), under the Mozilla Public License 2.0. That code is the base for Stillwater, but it can't simply be compiled for Android. It is built on top of the interface of desktop Firefox, which doesn't exist on a phone. So the parts are brought over one by one into an Android app written in Kotlin:
+
+- **Taken from Zen's code:** how the colors of workspace themes are worked out.
+- **Written anew, following Zen's code:** workspaces, folders, Essentials, Split View, Glance, the settings and the format of synced tabs.
+- **From Mozilla:** the engine, the official Gecko build for Android.
+- **From [Sideraven](https://github.com/Dweep4269/sideraven),** another open source project: the start of the encryption and sync code.
+
+Zen's developers didn't make this app, so please report its problems here and not to them.
 
 ## Before you install it
 
@@ -83,6 +94,6 @@ How the code is organised and how sync works: [docs/PROJEKTAS.md](docs/PROJEKTAS
 
 ## Thanks
 
-To [Zen](https://github.com/zen-browser/desktop), whose design and sync format this follows. To [Sideraven](https://github.com/Dweep4269/sideraven) and [Z-Sync](https://github.com/Kjell6/Tara-Browser), where the encryption and sync code started. To Mozilla for Gecko, and to [Ionicons](https://github.com/ionic-team/ionicons) for the workspace icons. Much of the code was written with the help of Claude.
+To [Zen](https://github.com/zen-browser/desktop), for the browser itself and for keeping its code open. To [Sideraven](https://github.com/Dweep4269/sideraven) and [Z-Sync](https://github.com/Kjell6/Tara-Browser), where the encryption and sync code started. To Mozilla for Gecko, and to [Ionicons](https://github.com/ionic-team/ionicons) for the workspace icons. Much of the code was written with the help of Claude.
 
 The code is under the [Mozilla Public License 2.0](LICENSE). Everything borrowed is listed in [legal/licenses.md](legal/licenses.md), and the photos in the screenshots in [CREDITS.md](docs/screenshots/CREDITS.md).

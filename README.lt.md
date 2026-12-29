@@ -1,12 +1,12 @@
 # Stillwater
 
-Android naršyklė tiems, kas kompiuteryje naudoja Zen.
+Neoficiali [Zen Browser](https://zen-browser.app) versija Android telefonams, kuriama pagal atvirą Zen kodą.
 
 [English](README.md)
 
 <p align="center"><img src="docs/screenshots/unfolded-tabs.png" width="600" alt="Stillwater išlankstytame telefone: kairėje skirtukai, dešinėje puslapis"></p>
 
-Kompiuteryje naudoju [Zen](https://zen-browser.app) ir norėjau tų pačių erdvių bei skirtukų telefone. Zen Android versijos neturi, todėl pradėjau daryti savo. Dabar ji jau tiek veikia, kad gali išbandyti ir kiti.
+Kompiuteryje naudoju Zen ir norėjau tų pačių erdvių bei skirtukų telefone. Zen Android versijos neturi, bet jo kodas atviras, todėl pradėjau pats kelti jį į telefoną. Dabar programa jau tiek veikia, kad gali išbandyti ir kiti.
 
 > Stillwater nesusijusi su Zen Browser ir Mozilla: jos šio projekto nekūrė, neremia ir netikrina.
 
@@ -26,6 +26,17 @@ Kompiuteryje naudoju [Zen](https://zen-browser.app) ir norėjau tų pačių erdv
 </p>
 
 <p align="center"><img src="docs/screenshots/unfolded-split.png" width="600" alt="Du puslapiai šalia vienas kito, Split View"></p>
+
+## Iš ko ji padaryta
+
+Kompiuterinio Zen kodas atviras: [zen-browser/desktop](https://github.com/zen-browser/desktop), licencija – Mozilla Public License 2.0. Juo Stillwater ir remiasi, bet tiesiog sukompiliuoti jo Android sistemai neišeina: jis pastatytas ant kompiuterinės Firefox sąsajos, kurios telefone nėra. Todėl dalys po vieną perkeliamos į Android programą, parašytą Kotlin kalba:
+
+- **Paimta iš Zen kodo:** kaip apskaičiuojamos erdvių temų spalvos.
+- **Parašyta iš naujo pagal Zen kodą:** erdvės, aplankai, Essentials, Split View, Glance, nustatymai ir sinchronizuojamų skirtukų formatas.
+- **Iš Mozillos:** variklis – oficiali Gecko versija Android sistemai.
+- **Iš [Sideraven](https://github.com/Dweep4269/sideraven),** kito atviro kodo projekto: šifravimo ir sync kodo pradžia.
+
+Zen kūrėjai šios programos nedarė, todėl apie jos klaidas rašyk čia, ne jiems.
 
 ## Prieš diegiant
 
@@ -83,6 +94,6 @@ Kodo sandara ir kaip veikia sync: [docs/PROJEKTAS.md](docs/PROJEKTAS.md).
 
 ## Padėka
 
-[Zen](https://github.com/zen-browser/desktop) – už išvaizdą ir sync formatą, kuriais ši programa seka. [Sideraven](https://github.com/Dweep4269/sideraven) ir [Z-Sync](https://github.com/Kjell6/Tara-Browser) – už šifravimo ir sync kodo pradžią. Mozillai – už Gecko, [Ionicons](https://github.com/ionic-team/ionicons) – už erdvių ikonas. Didelė kodo dalis parašyta padedant Claude.
+[Zen](https://github.com/zen-browser/desktop) – už pačią naršyklę ir atvirą jos kodą. [Sideraven](https://github.com/Dweep4269/sideraven) ir [Z-Sync](https://github.com/Kjell6/Tara-Browser) – už šifravimo ir sync kodo pradžią. Mozillai – už Gecko, [Ionicons](https://github.com/ionic-team/ionicons) – už erdvių ikonas. Didelė kodo dalis parašyta padedant Claude.
 
 Kodas platinamas pagal [Mozilla Public License 2.0](LICENSE). Viskas, kas paimta iš kitur, surašyta [legal/licenses.md](legal/licenses.md), o ekrano vaizdų nuotraukos – [CREDITS.md](docs/screenshots/CREDITS.md).

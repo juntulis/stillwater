@@ -4,7 +4,7 @@ An unofficial Android port of [Zen Browser](https://zen-browser.app), based on i
 
 [Lietuviškai](README.lt.md)
 
-<p align="center"><img src="docs/screenshots/unfolded-tabs.png" width="600" alt="Stillwater on an unfolded phone: tabs on the left, a page on the right"></p>
+<p align="center"><img src="docs/screenshots/en/tabs.webp" width="640" alt="Stillwater on an unfolded phone: tabs on the left, a page on the right"></p>
 
 I use Zen on my computer and wanted the same workspaces and tabs on my phone. Zen has no Android version, but its code is open, so I started bringing it to the phone myself. It got far enough that others might want to try it.
 
@@ -19,13 +19,47 @@ I use Zen on my computer and wanted the same workspaces and tabs on my phone. Ze
 - Page translation on the phone itself, picture-in-picture, downloads.
 - On a foldable or a tablet the sidebar stands next to the page. On a normal phone it slides over it: swipe right anywhere on the page to bring it out.
 
-<p align="center">
-  <img src="docs/screenshots/folded-page.png" width="250" alt="A page on a normal phone">
-  <img src="docs/screenshots/folded-sidebar.png" width="250" alt="The sidebar with a workspace">
-  <img src="docs/screenshots/folded-settings.png" width="250" alt="Appearance settings">
-</p>
+## What it looks like
 
-<p align="center"><img src="docs/screenshots/unfolded-split.png" width="600" alt="Two pages side by side in Split View"></p>
+On an ordinary phone:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/page.webp" width="250" alt="A web page with the address bar at the bottom"><br>A page</td>
+    <td align="center"><img src="docs/screenshots/en/sidebar.webp" width="250" alt="The sidebar with Essentials, a folder, pinned tabs and open tabs"><br>The sidebar</td>
+    <td align="center"><img src="docs/screenshots/en/theme.webp" width="250" alt="Choosing the colors of a workspace"><br>Workspace theme</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/menu.webp" width="250" alt="The menu of a tab"><br>Tab menu</td>
+    <td align="center"><img src="docs/screenshots/en/search.webp" width="250" alt="Suggestions from open tabs and history while typing"><br>Search</td>
+    <td align="center"><img src="docs/screenshots/en/translate.webp" width="250" alt="A German page with an offer to translate it"><br>Translation</td>
+  </tr>
+</table>
+
+The same phone on its side:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/landscape-tabs.webp" width="390" alt="A phone on its side, with the sidebar next to the page"><br>With the sidebar</td>
+    <td align="center"><img src="docs/screenshots/en/landscape-page.webp" width="390" alt="A phone on its side, with the sidebar hidden"><br>Without it</td>
+  </tr>
+</table>
+
+On an unfolded foldable:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/split.webp" width="390" alt="Two pages side by side"><br>Split View</td>
+    <td align="center"><img src="docs/screenshots/en/glance.webp" width="390" alt="A link opened in a window above the page"><br>Glance</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/collapsed.webp" width="390" alt="The sidebar collapsed to a narrow strip of icons"><br>Collapsed sidebar</td>
+    <td align="center"><img src="docs/screenshots/en/work.webp" width="390" alt="Another workspace with its own tabs and theme"><br>Another workspace</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/en/settings.webp" width="390" alt="Appearance settings with the three layouts"><br>Settings</td>
+  </tr>
+</table>
 
 ## What it's built from
 
@@ -45,7 +79,7 @@ This is an early alpha. Please read these first:
 - **A sync bug could close or change tabs on your computer.** Sending changes is off until you turn it on. Back up your Zen profile before you do, or try it with a spare Mozilla account.
 - **Sync may stop working one day.** Signing in uses the public client ID of Mozilla's sample browser, because the project doesn't have its own yet. If Mozilla turns it off, sync stops until there is a new version. Your tabs stay where they are.
 - **Update it.** The engine is inside the app, so security fixes only come with a new version of Stillwater.
-- The app is in English, or in Lithuanian if that's your phone's language. The pictures show it in Lithuanian.
+- The app is in English, or in Lithuanian if that's your phone's language.
 - Private tabs and site notifications aren't there yet. Workspaces and folders you change on the phone stay on the phone.
 
 ## Installing

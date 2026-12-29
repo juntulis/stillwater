@@ -4,7 +4,7 @@ Neoficiali [Zen Browser](https://zen-browser.app) versija Android telefonams, ku
 
 [English](README.md)
 
-<p align="center"><img src="docs/screenshots/unfolded-tabs.png" width="600" alt="Stillwater išlankstytame telefone: kairėje skirtukai, dešinėje puslapis"></p>
+<p align="center"><img src="docs/screenshots/lt/tabs.webp" width="640" alt="Stillwater išlankstytame telefone: kairėje skirtukai, dešinėje puslapis"></p>
 
 Kompiuteryje naudoju Zen ir norėjau tų pačių erdvių bei skirtukų telefone. Zen Android versijos neturi, bet jo kodas atviras, todėl pradėjau pats kelti jį į telefoną. Dabar programa jau tiek veikia, kad gali išbandyti ir kiti.
 
@@ -19,13 +19,47 @@ Kompiuteryje naudoju Zen ir norėjau tų pačių erdvių bei skirtukų telefone.
 - Puslapių vertimas pačiame telefone, vaizdas vaizde, atsisiuntimai.
 - Išlankstytame telefone ar planšetėje šoninė juosta stovi šalia puslapio, paprastame telefone išslenka virš jo: perbrauk į dešinę bet kurioje puslapio vietoje.
 
-<p align="center">
-  <img src="docs/screenshots/folded-page.png" width="250" alt="Puslapis paprastame telefone">
-  <img src="docs/screenshots/folded-sidebar.png" width="250" alt="Šoninė juosta su erdve">
-  <img src="docs/screenshots/folded-settings.png" width="250" alt="Išvaizdos nustatymai">
-</p>
+## Kaip ji atrodo
 
-<p align="center"><img src="docs/screenshots/unfolded-split.png" width="600" alt="Du puslapiai šalia vienas kito, Split View"></p>
+Paprastame telefone:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/lt/page.webp" width="250" alt="Puslapis, adreso juosta apačioje"><br>Puslapis</td>
+    <td align="center"><img src="docs/screenshots/lt/sidebar.webp" width="250" alt="Šoninė juosta: Essentials, aplankas, prisegti ir atviri skirtukai"><br>Šoninė juosta</td>
+    <td align="center"><img src="docs/screenshots/lt/theme.webp" width="250" alt="Erdvės spalvų pasirinkimas"><br>Erdvės tema</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lt/menu.webp" width="250" alt="Skirtuko meniu"><br>Skirtuko meniu</td>
+    <td align="center"><img src="docs/screenshots/lt/search.webp" width="250" alt="Rašant siūlomi atviri skirtukai ir istorija"><br>Paieška</td>
+    <td align="center"><img src="docs/screenshots/lt/translate.webp" width="250" alt="Vokiškas puslapis ir siūlymas jį išversti"><br>Vertimas</td>
+  </tr>
+</table>
+
+Tas pats telefonas gulsčias:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/lt/landscape-tabs.webp" width="390" alt="Gulsčias telefonas, šalia puslapio – šoninė juosta"><br>Su šonine juosta</td>
+    <td align="center"><img src="docs/screenshots/lt/landscape-page.webp" width="390" alt="Gulsčias telefonas, šoninė juosta paslėpta"><br>Be jos</td>
+  </tr>
+</table>
+
+Išlankstytame telefone:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/lt/split.webp" width="390" alt="Du puslapiai vienas šalia kito"><br>Split View</td>
+    <td align="center"><img src="docs/screenshots/lt/glance.webp" width="390" alt="Nuoroda atidaryta langelyje virš puslapio"><br>Glance</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lt/collapsed.webp" width="390" alt="Šoninė juosta suskleista iki siauros ikonų juostelės"><br>Suskleista juosta</td>
+    <td align="center"><img src="docs/screenshots/lt/work.webp" width="390" alt="Kita erdvė su savo skirtukais ir tema"><br>Kita erdvė</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/lt/settings.webp" width="390" alt="Išvaizdos nustatymai su trimis išdėstymais"><br>Nustatymai</td>
+  </tr>
+</table>
 
 ## Iš ko ji padaryta
 

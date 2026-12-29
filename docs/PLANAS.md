@@ -221,15 +221,16 @@ Zen įmontuoto blokavimo neturi: pirmo paleidimo lange siūlo uBlock Origin iš 
 | Sync nėra momentinis | Vėlavimą išmatuoti 3 etape |
 | Klaida ištrina tikrus tabus | Testinė paskyra iki 6 etapo, profilio kopija prieš perėjimą |
 
-## 8. Prieš viešinant
+## 8. Viešinimas
 
-Padaryta 2026-12-29: savas vardas ir ikona, `LICENSE`, `legal/licenses.md`, `legal/privacy.md`, pastaba „nesusijusi su Zen ir Mozilla“, iš failų pašalinti asmeniniai duomenys, Sync serveriams programa prisistato savo vardu, švari git istorija ir privatus repo `juntulis/stillwater`, kodo nuoroda skiltyje „Apie“ (to reikalauja MPL-2.0).
+Repo `juntulis/stillwater` viešas nuo 2026-12-29, pirma versija – v0.1.0 (GitHub „Releases“, pažymėta kaip bandomoji). Prieš tai padaryta: savas vardas ir ikona, `LICENSE`, `legal/licenses.md`, `legal/privacy.md`, pastaba „nesusijusi su Zen ir Mozilla“, iš failų pašalinti asmeniniai duomenys, Sync serveriams programa prisistato savo vardu, švari git istorija, kodo nuoroda skiltyje „Apie“ (to reikalauja MPL-2.0).
 
-Liko:
+Galioja ir lieka padaryti:
 
-- **Pasirašymas** platinamai versijai: tam skirtas failas laikomas ne repo, su atsargine kopija. Jį pametus, programos atnaujinti nebeįmanoma.
-- **Mozillos kliento ID** (7 skyrius): sprendimas 2026-12-29 – viešoje versijoje sync lieka su `reference-browser` ID, nes dėl sync programa ir kuriama. Įspėjimas yra README ir prie prisijungimo mygtuko. Kai repo bus viešas, paprašyti Mozillos savo ID.
-- **Mozillos sąlygos** svetimiems Sync klientams: privatumo aprašas turi būti viešai pasiekiamas.
-- **Sync klaidos kitų žmonių duomenims** – didžiausia rizika. Prieš viešinant užbaigti 6 etapą; pirmos versijos – su aiškiu įspėjimu.
+- **Pasirašymas:** platinamą versiją pasirašo savininkas; tam skirtas failas laikomas ne repo, su atsargine kopija. Jį pametus, programos atnaujinti nebeįmanoma.
+- **Naujos versijos** – su didesniu `versionCode`. Saugumo pataisymai naudotojus pasiekia tik taip, o Gecko atnaujinamas maždaug kas mėnesį.
+- **Mozillos kliento ID** (7 skyrius): sprendimas 2026-12-29 – viešoje versijoje sync lieka su `reference-browser` ID, nes dėl sync programa ir kuriama. Įspėjimas yra README ir prie prisijungimo mygtuko. Dabar, kai repo viešas, paprašyti Mozillos savo ID.
+- **Mozillos sąlygos** svetimiems Sync klientams: privatumo aprašas turi likti viešai pasiekiamas.
+- **Sync klaidos kitų žmonių duomenims** – didžiausia rizika. 6 etapas dar nebaigtas, todėl siuntimas pradžioje išjungtas, o README ir versijos aprašyme yra įspėjimas.
 - **Platinimas – per GitHub** (sprendimas 2026-12-29). Google Play taisyklės netikrintos. F-Droid netiktų dėl neatviros `play-services-fido`.
 - Kodo paketų pervadinimas iš `dev.zenmobile` – nebūtinas, naudotojas jų nemato.

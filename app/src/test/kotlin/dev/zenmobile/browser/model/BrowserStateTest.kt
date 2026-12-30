@@ -134,6 +134,17 @@ class BrowserStateTest {
     }
 
     @Test
+    fun `a tab put to sleep is left for the one used before it that is awake`() {
+        val state = start.with("1", "2", "3").move("1", Place.Essentials).selectTab("1").copy(recent = listOf("1", "gone", "2", "3"))
+        assertEquals("2", state.leave(listOf("1")) { true }.selectedTab?.id)
+        assertEquals("3", state.leave(listOf("1")) { it == "3" }.selectedTab?.id)
+        assertEquals(state.currentSpace.tabs.first(), state.leave(listOf("1")) { false }.selectedTab?.id)
+        // What is in another workspace doesn't count, and one that isn't shown changes nothing.
+        assertEquals("3", state.move("2", Place.Open("B")).leave(listOf("1")) { true }.selectedTab?.id)
+        assertEquals("1", state.leave(listOf("2")) { true }.selectedTab?.id)
+    }
+
+    @Test
     fun `pinned tabs go home, others stay`() {
         val state = start.with("1", "2").move("1", Place.Pinned("A")).run { listOf("1", "2").fold(this) { all, id -> all.editTab(id) { it.at("https://$id.lt/b", "B") } } }
         val home = state.sendHome()

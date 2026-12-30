@@ -75,8 +75,10 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -410,6 +412,7 @@ private fun EssentialTiles(
 
 private val TILE = 52.dp
 
+/** Not to be [pulled] where the Essentials themselves scroll. */
 @Composable
 internal fun Essential(
     browser: Browser,
@@ -419,9 +422,12 @@ internal fun Essential(
     modifier: Modifier,
     onPicked: () -> Unit,
     height: Dp = TILE,
+    pulled: Boolean = true,
 ) {
     val colors = LocalChrome.current
     val shown = browser.state.selectedTab?.id == tab.id
+    val awake = shown || browser.pages.isLive(tab.id)
+    val pull = remember { SleepPull() }
     val icon = browser.pages.icon(tab.iconUrl)
     var menu by remember { mutableStateOf(false) }
     val touch = remember { MutableInteractionSource() }
@@ -435,15 +441,25 @@ internal fun Essential(
                 .background(colors.element)
                 .marked(browser.state.shownContainer(tab, !browser.settings.hideSpaceContainer), colors.text)
                 .dropZone(drag, DropZone.Item(tab.id))
+                .then(if (pulled) Modifier.pulledToSleep(pull, awake) { browser.putToSleep(tab.id) } else Modifier)
                 .clickable(touch, null, role = Role.Tab) { browser.pick(tab, onPicked) }
                 .semantics {
                     contentDescription = tab.name
                     selected = shown
+                    if (awake) {
+                        customActions = listOf(
+                            CustomAccessibilityAction(tr("Unload", "Užmigdyti")) {
+                                browser.putToSleep(tab.id)
+                                true
+                            },
+                        )
+                    }
                 }.dragItem(drag, tab.id) { menu = true },
             contentAlignment = Alignment.Center,
         ) {
             if (shown) ShownTile(icon)
-            TabIcon(browser, tab, shown || browser.pages.isLive(tab.id), 22.dp, asleep = 0.7f)
+            val face = @Composable { TabIcon(browser, tab, awake, 22.dp, asleep = 0.7f) }
+            if (pulled) PulledTile(pull, awake, face) else face()
         }
         TabMenu(browser, ui, tab, menu, onPicked) { menu = false }
     }
@@ -461,15 +477,26 @@ private fun EssentialSplit(
 ) {
     val current = browser.state.selectedTab?.id
     val active = row.tabs.firstOrNull { it.id == current }
-    Box(modifier.height(TILE).clip(TileShape).background(LocalChrome.current.element).dropZone(drag, DropZone.Item(row.id))) {
+    val awake = active != null || row.tabs.any { browser.pages.isLive(it.id) }
+    val pull = remember { SleepPull() }
+    Box(
+        modifier
+            .height(TILE)
+            .clip(TileShape)
+            .background(LocalChrome.current.element)
+            .dropZone(drag, DropZone.Item(row.id))
+            .pulledToSleep(pull, awake) { browser.putToSleep(row.tabs.first().id) },
+    ) {
         if (active != null) ShownTile(browser.pages.icon(active.iconUrl))
-        Column(Modifier.fillMaxSize().padding(GLOW_EDGE)) {
-            row.tabs.chunked(2).forEach { line ->
-                Row(Modifier.weight(1f)) {
-                    line.forEach { tab ->
-                        key(tab.id) {
-                            SplitPart(browser, ui, drag, row.id, tab, tab == active, Modifier.weight(1f), onPicked) {
-                                TabIcon(browser, tab, active != null || browser.pages.isLive(tab.id), if (row.tabs.size == 2) 20.dp else 15.dp, asleep = 0.7f)
+        PulledTile(pull, awake) {
+            Column(Modifier.fillMaxSize().padding(GLOW_EDGE)) {
+                row.tabs.chunked(2).forEach { line ->
+                    Row(Modifier.weight(1f)) {
+                        line.forEach { tab ->
+                            key(tab.id) {
+                                SplitPart(browser, ui, drag, row.id, tab, tab == active, Modifier.weight(1f), onPicked) {
+                                    TabIcon(browser, tab, active != null || browser.pages.isLive(tab.id), if (row.tabs.size == 2) 20.dp else 15.dp, asleep = 0.7f)
+                                }
                             }
                         }
                     }

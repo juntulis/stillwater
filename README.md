@@ -20,6 +20,7 @@ I use Zen on my computer and wanted the same workspaces and tabs on my phone. Ze
 - On a foldable or a tablet the sidebar stands next to the page. On a normal phone it slides over it: swipe right anywhere on the page to bring it out, and swipe it back to put it away.
 - A button in the address bar switches the page between its mobile and desktop versions.
 - Tap the lock next to the address to see how safe the connection is, the site's certificate and what the site is allowed to do.
+- Pull an Essential down to unload it. A small bar under its icon shows which ones are loaded.
 
 ## What it looks like
 

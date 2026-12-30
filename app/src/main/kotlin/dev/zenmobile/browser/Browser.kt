@@ -29,6 +29,7 @@ import dev.zenmobile.browser.model.following
 import dev.zenmobile.browser.model.hasRoomBeside
 import dev.zenmobile.browser.model.inUse
 import dev.zenmobile.browser.model.leadsAway
+import dev.zenmobile.browser.model.leave
 import dev.zenmobile.browser.model.move
 import dev.zenmobile.browser.model.onScreen
 import dev.zenmobile.browser.model.openPeek
@@ -424,12 +425,20 @@ class Browser private constructor(
     }
 
     /** Returns a pinned tab, with those it is split with, to its own address and frees its memory. */
-    fun resetPinned(tabId: String) {
+    fun resetPinned(tabId: String) = unload(tabId) { sendHome(it) }
+
+    /** Only frees the memory: the tab, with those it is split with, stays at the page it was at. */
+    fun putToSleep(tabId: String) {
+        unload(tabId) { this }
+        tell(Message(tr("Unloaded", "Užmigdyta"), icon = Icons.Sleep))
+    }
+
+    private fun unload(
+        tabId: String,
+        change: BrowserState.(together: List<String>) -> BrowserState,
+    ) {
         val together = state.splitOf(tabId)?.tabs ?: listOf(tabId)
-        update {
-            val home = sendHome(together)
-            home.copy(spaces = home.spaces.map { if (it.selected in together) it.copy(selected = it.tabs.firstOrNull()) else it })
-        }
+        update { change(together).leave(together, pages::isLive) }
         together.forEach(pages::unload)
     }
 

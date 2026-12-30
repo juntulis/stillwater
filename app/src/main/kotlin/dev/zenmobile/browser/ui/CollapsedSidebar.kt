@@ -111,7 +111,7 @@ private fun EssentialIcons(
         rows.forEach { row ->
             key(row.key) {
                 when (row) {
-                    is SidebarRow.TabRow -> Essential(browser, ui, drag, row.tab, Modifier, onPicked, ESSENTIAL)
+                    is SidebarRow.TabRow -> Essential(browser, ui, drag, row.tab, Modifier, onPicked, ESSENTIAL, pulled = false)
                     is SidebarRow.SplitRow -> SplitIcons(browser, ui, drag, row, state.selectedTab?.id, colors.element, onPicked)
                     is SidebarRow.FolderRow -> Unit
                 }

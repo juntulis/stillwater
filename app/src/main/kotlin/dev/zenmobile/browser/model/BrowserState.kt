@@ -214,6 +214,20 @@ fun BrowserState.sendHome(ids: Collection<String> = tabs.keys): BrowserState =
 
 // Selecting
 
+/**
+ * Workspaces that show one of these go to the tab used last that is [awake], so that putting several
+ * to sleep one after another doesn't wake them again; else to their first open tab.
+ */
+fun BrowserState.leave(
+    ids: Collection<String>,
+    awake: (String) -> Boolean,
+): BrowserState {
+    val others = recent.filter { it !in ids && awake(it) }
+    return copy(
+        spaces = spaces.map { space -> if (space.selected in ids) space.copy(selected = others.firstOrNull { canShow(space, it) } ?: space.tabs.firstOrNull { it !in ids }) else space },
+    )
+}
+
 fun BrowserState.selectSpace(id: String): BrowserState = if (space(id) == null) this else copy(currentSpaceId = id)
 
 /** The workspace a tab opens in: its own; for an Essential the current one, or the first that shows it. */

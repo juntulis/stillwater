@@ -51,9 +51,8 @@ internal fun PageView(
             if (old !== page) {
                 old?.detach(view)
                 view.tag = page
-                view.coverUntilFirstPaint(cover.toArgb())
-                page.attach(view)
             }
+            page.attach(view, cover.toArgb())
         },
     )
 }
@@ -136,7 +135,9 @@ private class PagePull(
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 gesture.down(event.x, event.y, event.eventTime)
-                view.onTouchEventForDetailResult(event).accept { answered(PullGesture.Asked.GECKO, it != null && it.leavesSwipe(pull.edge)) }
+                // One that has stopped has nobody to answer.
+                val stopped = view.session?.isOpen != true
+                view.onTouchEventForDetailResult(event).accept { answered(PullGesture.Asked.GECKO, stopped || (it != null && it.leavesSwipe(pull.edge))) }
                 // Not every page can answer, and a busy one takes too long.
                 view.postDelayed({ answered(PullGesture.Asked.PAGE, true) }, PAGE_ANSWERS_MS)
                 return true

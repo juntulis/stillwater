@@ -389,14 +389,16 @@ class Pages(
 
     /** Android took the page's process. It isn't closed: it comes back by itself when it is needed again. */
     internal fun killed(page: Page) {
+        // Gecko tells the same about a page that crashed.
+        if (page.justCameBack) return crashed(page)
         if (page.tabId in shown) page.comeBack() else drop(page)
     }
 
-    /** Not reloaded by itself: the same page could crash again, forever. */
+    /** Not reloaded by itself while the user looks at it: the same page could crash again, forever. */
     internal fun crashed(page: Page) {
         if (page.tabId !in shown) return drop(page)
-        page.open()
-        say(R.string.pages_crashed)
+        page.comeBack(now = false)
+        if (page.visible) say(R.string.pages_crashed)
     }
 
     /** Pages that weren't let into it before the user answered are loaded again. */

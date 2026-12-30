@@ -2,6 +2,7 @@ package dev.zenmobile.browser.pages
 
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -96,8 +97,11 @@ class Page internal constructor(
     /** Android doesn't let the app into the local network yet, where the page is. */
     private var needsNetwork = false
 
-    /** Android took the process while nobody was looking. */
+    /** The process is gone, and the page comes back when somebody comes to look at it or reloads it. */
     private var waiting = false
+
+    /** When it was brought back, as long as the user hasn't left since. */
+    private var revivedAt: Long? = null
     private var closed = false
 
     /** What extensions think: whether this is the tab they are for now. */
@@ -150,6 +154,8 @@ class Page internal constructor(
     internal var visible = false
         set(value) {
             field = value
+            // Until the user is here again Android may well take it once more.
+            if (!value) revivedAt = null
             if (value && waiting) revive()
         }
 
@@ -286,17 +292,23 @@ class Page internal constructor(
         session.load(load)
     }
 
-    /** Brings back a page whose process Android took: now, or as soon as somebody looks at it. */
-    internal fun comeBack() {
+    /** Brings back a page whose process is gone: [now], or as soon as somebody comes to look at it. */
+    internal fun comeBack(now: Boolean = visible) {
         waiting = true
-        if (visible) revive()
+        if (now) revive()
     }
 
     private fun revive() {
+        if (closed) return
         waiting = false
+        revivedAt = SystemClock.elapsedRealtime()
         open()
         restart()
     }
+
+    /** Brought back only a moment ago and looked at since: gone again so soon, it isn't Android that takes it. */
+    internal val justCameBack: Boolean
+        get() = revivedAt?.let { SystemClock.elapsedRealtime() - it < 30_000 } == true
 
     /** While the saved history is still being read, the page begins when that is done. */
     private fun restart() {
@@ -369,14 +381,25 @@ class Page internal constructor(
         if (!closed) pages.owner.onPageIcon(tabId, key)
     }
 
-    /** The one view that shows this page. */
+    /** The one view that shows this page, and its color until the page has something to show. */
     private var view: GeckoView? = null
+    private var cover = 0
 
-    internal fun attach(view: GeckoView) {
+    internal fun attach(
+        view: GeckoView,
+        cover: Int,
+    ) {
+        this.cover = cover
         if (this.view === view) return
         // While the screen is rebuilt, the old view may still be there.
         this.view?.releaseSession()
         this.view = view
+        showIn(view)
+    }
+
+    private fun showIn(view: GeckoView) {
+        view.releaseSession()
+        view.coverUntilFirstPaint(cover)
         view.setSession(session)
     }
 
@@ -442,6 +465,8 @@ class Page internal constructor(
         toldActive = false
         permissions.left()
         translation.left(url)
+        // Gecko let go of what it draws on, and opened again it would load the page but never show it.
+        view?.let(::showIn)
     }
 
     private inner class Navigation : NavigationDelegate {
